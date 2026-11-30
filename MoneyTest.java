@@ -7,6 +7,7 @@ public class MoneyTest {
         failures += run("testMultiplication", tests::testMultiplication);
         failures += run("testEquality", tests::testEquality);
         failures += run("testFrancMultiplication", tests::testFrancMultiplication);
+        failures += run("testCurrency", tests::testCurrency);
 
         if (failures > 0) {
             throw new AssertionError(failures + " test(s) failed");
@@ -31,6 +32,11 @@ public class MoneyTest {
         Money five = Money.franc(5);
         assertEquals(Money.franc(10), five.times(2));
         assertEquals(Money.franc(15), five.times(3));
+    }
+
+    public void testCurrency() {
+        assertEquals("USD", Money.dollar(1).currency());
+        assertEquals("CHF", Money.franc(1).currency());
     }
 
     private static int run(String name, Runnable test) {
